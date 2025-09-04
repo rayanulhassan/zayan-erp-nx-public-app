@@ -1,0 +1,174 @@
+ngb-datepicker {
+  &.dropdown-menu {
+    --bs-dropdown-border-radius: 1rem;
+  }
+  .ngb-dp-header,
+  .ngb-dp-weekdays {
+    background-color: white;
+    border: 0;
+  }
+  .ngb-dp-weekday,
+  .ngb-dp-week-number {
+    font-style: normal;
+    font-weight: 600;
+    font-size: 0.625rem;
+    text-transform: uppercase;
+    color: $primary;
+    height: 1.25rem;
+    line-height: 1.25rem;
+    background: $gray-200-pearl;
+  }
+  .ngb-dp-day {
+    border-radius: 50%;
+    &:focus-visible,
+    &:focus {
+      border: 0 !important;
+      outline: none;
+    }
+    [ngbDatepickerDayView] {
+      border-radius: 50%;
+      &.bg-primary {
+        font-weight: 500;
+      }
+      &:focus-visible,
+      &:focus {
+        border: 0 !important;
+        outline: none;
+      }
+    }
+  }
+
+  ngb-datepicker-navigation {
+    &-select {
+      justify-content: center;
+      gap: 0.5rem;
+
+      .form-select {
+        border-radius: 0;
+        background-color: transparent;
+        border: 0;
+        flex: 0 1 auto;
+        width: auto;
+        background-position: right 0 center;
+        background-size: 10px 10px;
+        padding-right: 0.75rem;
+        cursor: pointer;
+        font-weight: 600;
+        color: $brown-400;
+
+        &:focus {
+          box-shadow: none;
+        }
+      }
+    }
+
+    $chevicons: 'prev', 'next';
+
+    @each $chev in $chevicons {
+      .ngb-dp-arrow-#{$chev} {
+        .ngb-dp-arrow-btn {
+          text-decoration: none;
+          color: $primary;
+
+          &::before {
+            @if ($chev== 'prev') {
+              content: '\f284';
+            }
+
+            @if ($chev== 'next') {
+              content: '\f285';
+            }
+
+            font-family: bootstrap-icons !important;
+            margin-left: 0.25rem;
+            font-size: 0.875rem;
+          }
+        }
+
+        .ngb-dp-navigation-chevron {
+          display: none;
+        }
+      }
+    }
+  }
+}
+
+p-datepicker {
+  &.w-100 {
+    .p-datepicker {
+      width: 100%;
+    }
+  }
+  &:has(.p-inputtext ~ .p-iconwrapper) {
+    .p-iconwrapper {
+      cursor: pointer;
+      position: absolute;
+      top: 50%;
+      inset-inline-end: var(--p-form-field-padding-x);
+      margin-top: calc(-1 * (var(--p-icon-size) / 2));
+      color: var(--p-datepicker-input-icon-color);
+      line-height: 1;
+
+      & ~ .p-datepicker-input-icon-container {
+        inset-inline-end: 1.5rem;
+        height: toRem(12);
+      }
+    }
+  }
+  .p-datepicker-input-icon-container {
+    transform: translateY(-50%);
+    margin: 0;
+  }
+  .p-inputtext {
+    border-radius: 0.5rem;
+    border: 1px solid $input-border-color;
+
+    &::placeholder {
+      color: #999999;
+    }
+
+    &:disabled {
+      background-color: #f9f9f9;
+    }
+  }
+}
+
+p-calendar,
+p-datepicker {
+  .p-inputtext {
+    border-radius: 0.5rem;
+    border: 1px solid $input-border-color;
+    // border-right: 0;
+
+    &:focus {
+      ~ .p-datepicker-dropdown {
+        border-color: $brown-200 !important;
+      }
+      ~ .p-iconwrapper {
+        border-block: 1px solid $brown-200;
+      }
+    }
+
+    &:hover {
+      ~ .p-datepicker-dropdown {
+        border-color: #ccc !important;
+      }
+    }
+  }
+  .p-datepicker-dropdown {
+    border-start-end-radius: 0.5rem;
+    border-end-end-radius: 0.5rem;
+    border: 1px solid $input-border-color;
+    border-color: $input-border-color !important;
+    background-color: white;
+    border-left: 0;
+
+    &:hover {
+      background-color: white !important;
+    }
+  }
+  .p-iconwrapper {
+    background-color: white;
+    border-block: 1px solid $input-border-color;
+  }
+}

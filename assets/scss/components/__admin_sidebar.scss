@@ -1,0 +1,438 @@
+@use '../fmv' as *;
+@import 'bootstrap/scss/functions';
+@import 'bootstrap/scss/mixins';
+@import 'bootstrap/scss/variables';
+
+$accordion-bg: transparent;
+$accordion-border-color: transparent;
+$accordion-padding-x: 0;
+$accordion-padding-y: 0;
+$accordion-button-padding-x: $accordion-padding-x;
+$accordion-button-padding-y: $accordion-padding-y;
+$accordion-body-padding-y: $accordion-padding-y;
+$accordion-button-color: contrastText($theme-secondary);
+$accordion-button-focus-box-shadow: none;
+$accordion-button-active-bg: transparent;
+$accordion-icon-transform: rotate(0deg);
+$accordion-icon-width: 1.5rem;
+$accordion-icon-color: $white;
+$accordion-button-active-color: $white;
+$accordion-icon-active-color: $white;
+$accordion-button-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 25' fill='none' stroke='#{$accordion-icon-color}' stroke-linecap='round' stroke-linejoin='round'><path d='M9 5L16 12L9 19'/></svg>");
+$accordion-button-active-icon: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 25' fill='none' stroke='#{$accordion-icon-active-color}' stroke-linecap='round' stroke-linejoin='round'><path d='M19.5 9L12.5 16L5.5 9'/></svg>");
+
+// admin menu
+
+@import 'bootstrap/scss/accordion';
+
+.admin-menu {
+  li {
+    a {
+      display: flex;
+      @include size(100%, toRem(62));
+      flex-wrap: wrap;
+      align-items: center;
+      cursor: pointer;
+      gap: toRem(15);
+      text-decoration: none;
+      &.active {
+        color: $primary !important;
+        ::ng-deep {
+          svg {
+            path {
+              stroke: $primary !important;
+            }
+          }
+        }
+      }
+    }
+
+    &.active {
+      color: $primary;
+      a {
+        color: $primary;
+      }
+      .count {
+        background: $primary;
+        color: white;
+      }
+      svg {
+        path {
+          stroke: lighten($primary, 15%);
+        }
+      }
+    }
+
+    .count {
+      background: $gray-300-lightgray;
+      border-radius: toRem(32);
+      // height: toRem(35);
+      // width: toRem(43);
+      @include size(toRem(43), toRem(35));
+      color: $theme-secondary;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: toRem(20);
+      font-weight: 500;
+    }
+  }
+
+  .admin-accordion {
+    .accordion-button {
+      padding: 0;
+
+      &::after {
+        right: 0;
+      }
+    }
+
+    li {
+      a {
+        height: toRem(55);
+      }
+    }
+  }
+}
+
+$list-left-space: 1.5rem;
+.link_style {
+  text-decoration: none;
+  color: white;
+  padding-left: $list-left-space;
+  position: relative;
+  font-size: toRem(20);
+  font-weight: 500;
+  display: block;
+  min-height: 2.75rem;
+  gap: 0.625rem;
+  @include flex-align-center($content: left);
+  line-height: 1rem;
+  &[aria-expanded='true'] {
+    color: $primary;
+    ::ng-deep {
+      svg {
+        path {
+          stroke: $primary !important;
+        }
+      }
+    }
+    &::after {
+      transform: rotate(90deg) !important;
+      transition: none !important;
+      color: $primary;
+    }
+  }
+  &::after {
+    font-family: 'bootstrap-icons';
+    background: none;
+    position: absolute;
+    left: 0;
+    font-size: 1.125rem;
+    transform: rotate(0deg) !important;
+    transition: none !important;
+  }
+}
+
+.files_drill {
+  margin-left: toRem(8);
+  .collapse-menu {
+    padding-top: 0.5rem;
+    li {
+      padding: 0.125rem;
+      a {
+        font-size: toRem(16) !important;
+        font-weight: 400 !important;
+        i {
+          font-size: toRem(18);
+        }
+      }
+    }
+  }
+  // margin-right: toRem(20);
+  > li {
+    > a {
+      @extend .link_style;
+
+      &.active {
+        color: $primary !important;
+        ::ng-deep {
+          svg {
+            path {
+              stroke: $primary !important;
+            }
+          }
+        }
+      }
+      &[data-bs-toggle='collapse'] {
+        &::after {
+          content: '\F285';
+        }
+      }
+    }
+    ul {
+      margin-left: $list-left-space;
+      margin-right: 0;
+      li {
+        &.active {
+          a {
+            color: $primary;
+          }
+        }
+        a {
+          &.active {
+            color: $primary !important;
+            ::ng-deep {
+              svg {
+                path {
+                  stroke: $primary !important;
+                }
+              }
+            }
+          }
+          @extend .link_style;
+          min-height: 2.5rem;
+        }
+      }
+    }
+  }
+}
+
+// usermenu
+.files-drill {
+  &-outer {
+    margin-left: -#{toRem(20)};
+    // margin-right: -#{toRem(20)};
+    margin-bottom: 1rem;
+  }
+
+  .accordion {
+    &.noanimation {
+      .accordion-button {
+        &::after {
+          transform: rotate(0deg) !important;
+          transition: none !important;
+        }
+        &:not(.collapsed) {
+          &::after {
+            transform: rotate(-90deg) !important;
+            transition: none !important;
+          }
+        }
+      }
+    }
+  }
+
+  .accordion-body {
+    .accordion-body {
+      padding-left: 1.5rem;
+      padding-right: 0;
+    }
+  }
+
+  @include color-mode($mode: dark) {
+    $accordion-button-active-color: $theme-secondary;
+    $accordion-button-color: $theme-secondary;
+    $accordion-icon-color: $theme-secondary;
+    // Override styles for dark mode
+    .accordion-button {
+      color: $accordion-button-color !important;
+      border-color: $accordion-border-color;
+      &::after {
+        content: '\F285';
+        font-family: 'bootstrap-icons';
+        background: none;
+      }
+      &:not(.collapsed)::after {
+        content: '\F286';
+        font-family: 'bootstrap-icons';
+        background: none;
+      }
+      ::ng-deep {
+        svg {
+          path {
+            stroke: $accordion-button-color;
+          }
+        }
+      }
+    }
+  }
+  .accordion-button {
+    gap: 0.75rem;
+    padding-left: 2rem;
+    font-weight: 400;
+    min-height: 2.75rem;
+
+    ::ng-deep {
+      svg {
+        path {
+          stroke: $accordion-button-color;
+        }
+      }
+    }
+
+    .accordion-button {
+      padding-left: 4rem;
+    }
+
+    &.ngbmain {
+      font-weight: 500;
+      font-size: $h3-font-size;
+
+      &:not(.collapsed) {
+        color: $theme-primary;
+
+        svg {
+          path {
+            stroke: $theme-primary;
+          }
+        }
+      }
+    }
+  }
+}
+
+.sidebar {
+  &-logo {
+    margin-inline: toRem(50);
+  }
+  &-content {
+    padding-inline: toRem(40);
+    padding-right: 2rem;
+    // ::ng-deep {
+    //   .files_drill_fm {
+    //     margin-left: -0.75rem !important;
+    //   }
+    // }
+  }
+  position: fixed;
+  // margin-right: toRem(32);
+  width: $sidebarWidth;
+  padding: toRem(40) 0;
+  // transition: 0.3s ease-in-out all;
+  height: calc(100vh - 2rem);
+  @include media-breakpoint-down(xl) {
+    padding: toRem(32) 0;
+    padding-top: toRem(40);
+    height: calc(var(--vh, 1vh) * 96);
+  }
+  z-index: 11;
+  margin: 1rem;
+  margin-right: 0;
+
+  .sb_close {
+    // margin-left: calc(#{$sidebarWidth} - 4rem);
+    border-radius: toRem(50);
+    height: toRem(40);
+    width: toRem(40);
+    background-color: $gray-600;
+    border: 1px solid white;
+    z-index: 0;
+    left: -0.75rem;
+    top: -0.5rem;
+    opacity: 0;
+    cursor: pointer;
+    transition: 1s ease-in-out opacity;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    :ng-deep {
+      svg {
+        width: 1rem;
+        height: 1rem;
+        path {
+          stroke: white;
+          fill: white;
+        }
+      }
+    }
+  }
+
+  @include media-breakpoint-down(xl) {
+    margin-left: -500px;
+    transition: 0.5s ease-in-out all;
+    position: fixed;
+    z-index: $sidebarResponsivezindex;
+    top: 0;
+  }
+
+  &.showmenu {
+    .sb_close {
+      @include media-breakpoint-down(xl) {
+        // margin-left: calc(#{$sidebarWidth} - 1.75rem);
+        opacity: 1;
+        transition: 1s ease-in-out opacity;
+      }
+    }
+
+    @include media-breakpoint-down(xl) {
+      margin-left: 1rem !important;
+      transition: 0.5s ease-in-out all;
+    }
+  }
+
+  .brand-logo {
+    height: toRem(24);
+    width: 100%;
+    margin-bottom: toRem(58);
+    @include media-breakpoint-down(md) {
+      margin-bottom: toRem(24);
+    }
+  }
+
+  .sidebar-setting {
+    // background-color: $gray-32;
+    background-color: darken($secondary, 5%);
+    border-radius: toRem(30);
+    min-height: toRem(120);
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+      pointer-events: none;
+      content: '';
+      position: absolute;
+      z-index: 0;
+      border-radius: 50%;
+      // background: rgba(255, 255, 255, 0.05);
+      background: rgba($color: $secondary, $alpha: 0.5);
+      height: toRem(126);
+      width: toRem(279);
+      bottom: -#{toRem(55)};
+      left: -#{toRem(35)};
+    }
+
+    h3 {
+      cursor: pointer;
+
+      &:first-child {
+        margin: toRem(4);
+        margin-bottom: toRem(25);
+      }
+    }
+  }
+
+  .btn {
+    display: flex;
+    align-items: center;
+    gap: toRem(15);
+    margin-bottom: 1rem;
+    text-align: left;
+    // min-height: toRem(62);
+    padding-inline: toRem(25);
+
+    &.btn-outline-light {
+      margin-bottom: toRem(40) !important;
+
+      &:hover {
+        ::ng-deep {
+          svg {
+            path {
+              stroke: #000;
+            }
+          }
+        }
+      }
+    }
+  }
+}

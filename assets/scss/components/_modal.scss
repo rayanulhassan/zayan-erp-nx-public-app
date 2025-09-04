@@ -1,0 +1,412 @@
+@import '../variables';
+@import 'bootstrap/scss/functions';
+@import 'bootstrap/scss/variables';
+@import 'bootstrap/scss/mixins';
+
+$modal-sm: toRem(300);
+$modal-md: toRem(500);
+$modal-lg: toRem(700);
+$modal-xl: toRem(1140) !important;
+$modal-xxl: toRem(1400) !important; // Added XXL size
+
+.modal-xxl {
+  max-width: $modal-xxl;
+}
+
+@import 'bootstrap/scss/modal';
+
+.modal {
+  &.theme-modal-confirm,
+  &.theme-modal-centered {
+    &.fade {
+      .modal-dialog {
+        transform: none;
+
+        .modal-content {
+          transform: translate(0, 500px);
+          transition: transform 0.3s ease-out;
+        }
+      }
+    }
+
+    &.show {
+      .modal-dialog {
+        transform: none;
+
+        .modal-content {
+          transform: translate(0, 0);
+          transition: transform 0.3s ease-out;
+        }
+      }
+    }
+
+    .btn {
+      @include media-breakpoint-up(sm) {
+        min-width: toRem(200);
+      }
+
+      justify-content: center;
+      min-width: toRem(125);
+      min-height: toRem(55);
+    }
+  }
+
+  &.theme-modal-confirm {
+    .modal-content {
+      border-radius: toRem(30);
+
+      .modal-body {
+        padding: toRem(50) toRem(50);
+
+        @include media-breakpoint-down(sm) {
+          padding: toRem(20);
+        }
+      }
+    }
+  }
+
+  &.theme-modal-centered {
+    .btn {
+      min-width: auto;
+    }
+    .modal-dialog {
+      @include media-breakpoint-up(sm) {
+        --bs-modal-width: 650px;
+      }
+
+      .ng-select {
+        .ng-select-container {
+          border: $border-width solid $input-border-color;
+        }
+      }
+    }
+
+    .modal-content {
+      border-radius: toRem(30);
+
+      .modal-header {
+        padding: toRem(37) toRem(29) toRem(4) toRem(29);
+
+        @include media-breakpoint-down(sm) {
+          padding: toRem(25) toRem(20) toRem(15) toRem(20);
+        }
+      }
+
+      .modal-body {
+        padding: toRem(15) toRem(29) toRem(37) toRem(29);
+
+        @include media-breakpoint-down(sm) {
+          padding: toRem(15) toRem(20) toRem(25) toRem(20);
+        }
+      }
+    }
+  }
+
+  &.theme-modal {
+    --bs-modal-width: 31.25rem;
+    &.fade {
+      .modal-dialog {
+        transform: translate(50px, 0px);
+      }
+    }
+
+    &.show {
+      .modal-dialog {
+        transform: none;
+      }
+    }
+
+    .modal-header {
+      padding: toRem(16);
+      background-color: $dashboard-bg;
+
+      .modal-title {
+        font-size: 1.5rem;
+      }
+    }
+
+    .modal-body {
+      overflow-y: auto;
+      padding: toRem(16);
+
+      .form-control {
+        padding: 0.5rem 0.75rem;
+      }
+
+      .ng-select .ng-select-container,
+      input.form-control {
+        border-radius: toRem(8);
+        height: toRem(48);
+      }
+      .form-select {
+        height: toRem(48);
+      }
+      .input-group {
+        .form-control {
+          border-radius: $input-border-radius-lg;
+        }
+      }
+
+      textarea {
+        border-radius: toRem(8) !important;
+      }
+
+      .ng-select {
+        &.ng-select-opened {
+          .ng-select-container {
+            border-radius: toRem(8) toRem(8) 0 0 !important;
+          }
+        }
+
+        .ng-dropdown-panel {
+          border-radius: 0 0 toRem(8) toRem(8) !important;
+
+          .ng-dropdown-panel-items {
+            /* width */
+            &::-webkit-scrollbar {
+              width: 6px;
+            }
+
+            /* Track */
+            &::-webkit-scrollbar-track {
+              // box-shadow: inset 0 0 5px grey;
+              background-color: $gray-200;
+              border-radius: 10px;
+            }
+
+            /* Handle */
+            &::-webkit-scrollbar-thumb {
+              background: $brown-300;
+              border-radius: 10px;
+            }
+
+            /* Handle on hover */
+            &::-webkit-scrollbar-thumb:hover {
+              background: $brown-400;
+            }
+          }
+
+          &.ng-select-bottom {
+            margin-top: 0;
+          }
+        }
+      }
+    }
+
+    .modal-footer {
+      background-color: $dashboard-bg;
+      display: flex;
+      justify-content: end;
+      gap: 0.5rem;
+      border: 0;
+
+      * {
+        margin: 0;
+      }
+    }
+
+    .btn {
+      &.btn-secondary,
+      &.btn-shadow,
+      &.btn-primary {
+        justify-content: center;
+        padding: 0.25rem 2rem;
+        min-height: $modal_footer_buttons_height;
+      }
+    }
+
+    .modal-dialog {
+      // padding-top: 4rem;
+      // height: calc(var(--h, 1vh) * 95);
+      // margin-left: 1rem;
+      margin-top: $header-height;
+      margin-bottom: 1rem;
+      height: calc(100dvh - calc(#{$header-height} + 1rem));
+      margin-right: 0;
+
+      .form-control {
+        border-width: $border-width;
+
+        &:focus {
+          border: $border-width solid $theme-primary;
+        }
+      }
+
+      .ng-select {
+        .ng-select-container {
+          border: $border-width solid $input-border-color;
+        }
+      }
+
+      .modal-content {
+        overflow: hidden;
+        border-radius: 30px 0px 0px 30px;
+        height: 100%;
+
+        .modal-header {
+          display: flex;
+          justify-content: space-between;
+        }
+      }
+    }
+  }
+
+  &.theme-modal-preview {
+    --bs-modal-width: calc(100vw - #{$sidebarWidth} - 2.5rem);
+    &.fade {
+      .modal-dialog {
+        transform: translate(0, -50px);
+      }
+    }
+
+    &.show {
+      .modal-dialog {
+        transform: none;
+      }
+    }
+
+    .modal-header {
+      padding: toRem(16);
+      background-color: rgba($gray-900, 1);
+      color: white;
+      svg {
+        path {
+          stroke: white;
+        }
+      }
+      .modal-title {
+        font-size: 1.5rem;
+      }
+    }
+
+    .modal-body {
+      .bg-dark-subtle {
+        background-color: rgba($gray-900, 0.25) !important;
+      }
+      overflow: hidden;
+      padding: toRem(0);
+      .video-view {
+        width: 82vw;
+        margin: 0 auto;
+        max-height: calc(100vh - 8rem); /* Maintain aspect ratio */
+        max-width: 100%; /* Prevent overflow */
+        @include media-breakpoint-down(sm) {
+          width: 100vw;
+        }
+      }
+      .form-control {
+        padding: 0.5rem 0.75rem;
+      }
+
+      .ng-select .ng-select-container,
+      input.form-control {
+        border-radius: toRem(8);
+        height: toRem(48);
+      }
+      .input-group {
+        .form-control {
+          border-radius: $input-border-radius-lg;
+        }
+      }
+
+      textarea {
+        border-radius: toRem(8) !important;
+      }
+
+      .ng-select {
+        &.ng-select-opened {
+          .ng-select-container {
+            border-radius: toRem(8) toRem(8) 0 0 !important;
+          }
+        }
+
+        .ng-dropdown-panel {
+          border-radius: 0 0 toRem(8) toRem(8) !important;
+
+          .ng-dropdown-panel-items {
+            /* width */
+            &::-webkit-scrollbar {
+              width: 6px;
+            }
+
+            /* Track */
+            &::-webkit-scrollbar-track {
+              // box-shadow: inset 0 0 5px grey;
+              background-color: $gray-200;
+              border-radius: 10px;
+            }
+
+            /* Handle */
+            &::-webkit-scrollbar-thumb {
+              background: $brown-300;
+              border-radius: 10px;
+            }
+
+            /* Handle on hover */
+            &::-webkit-scrollbar-thumb:hover {
+              background: $brown-400;
+            }
+          }
+
+          &.ng-select-bottom {
+            margin-top: 0;
+          }
+        }
+      }
+    }
+
+    .modal-footer {
+      background-color: $dashboard-bg;
+      display: flex;
+      justify-content: end;
+      gap: 0.5rem;
+      border: 0;
+
+      * {
+        margin: 0;
+      }
+    }
+
+    .btn {
+      &.btn-secondary,
+      &.btn-shadow,
+      &.btn-primary {
+        justify-content: center;
+        padding: 0.25rem 2rem;
+        min-height: $modal_footer_buttons_height;
+      }
+    }
+
+    .modal-dialog {
+      // padding-top: 4rem;
+      height: 100vh;
+      margin-right: 0;
+
+      .form-control {
+        border-width: $border-width;
+
+        &:focus {
+          border: $border-width solid $theme-primary;
+        }
+      }
+
+      .ng-select {
+        .ng-select-container {
+          border: $border-width solid $stroke-var1;
+        }
+      }
+
+      .modal-content {
+        overflow: hidden;
+        // border-radius: 30px 0px 0px 30px;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.25);
+
+        .modal-header {
+          display: flex;
+          justify-content: space-between;
+        }
+      }
+    }
+  }
+}

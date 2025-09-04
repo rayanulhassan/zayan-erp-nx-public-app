@@ -1,0 +1,176 @@
+// select module style
+@import '../../scss/utilities/breakpoints';
+@import 'bootstrap/scss/functions';
+@import 'bootstrap/scss/mixins';
+@import 'bootstrap/scss/variables';
+@import '../functions';
+@import '../mixins';
+@import '../variables';
+
+.splash-logo {
+  @include media-breakpoint-down(sm) {
+    width: toRem(350);
+  }
+}
+
+.module-box-wrapper {
+  background: url('../../images/login_banner.webp') no-repeat;
+  min-height: 100vh;
+  background-size: cover;
+  background-position: bottom center;
+  padding: toRem(80);
+  &-inner {
+    @include media-breakpoint-up(xl1) {
+      max-width: calc(100vw - 50rem);
+    }
+  }
+  @include flex-align-center();
+
+  @include media-breakpoint-down(lg) {
+    padding: toRem(140) toRem(20) toRem(20) toRem(20);
+  }
+
+  background-position: top;
+
+  &::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    @include size(100%, 100%);
+    pointer-events: none;
+    backdrop-filter: blur(4px);
+    background-color: rgb(0 0 0 / 52%);
+  }
+
+  .page-notfound-title {
+    font-size: 9rem !important;
+    font-weight: 600;
+
+    @include media-breakpoint-down(sm) {
+      font-size: 5rem !important;
+    }
+  }
+
+  .notfound-subtitle {
+    font-size: 2rem;
+    font-weight: 400;
+  }
+
+  .module-box {
+    background-color: #5e5e5e99;
+    border-radius: toRem(30);
+    padding: 3rem 1rem;
+    min-width: toRem(320);
+    width: toRem(320);
+    transition:
+      0.3s ease-in-out background-color,
+      0.3s ease-in-out scale;
+    cursor: pointer;
+
+    @include flex-align-center($direction: column);
+
+    @include media-breakpoint-down(sm) {
+      min-width: inherit;
+      width: toRem(300);
+    }
+
+    @media (min-width: 370px) and (max-width: 576px) {
+      flex: 1 1 calc(50% - 10px);
+      max-width: calc(50% - 10px);
+    }
+
+    @media (max-width: 370px) {
+      width: 100%;
+      padding: 2rem 1rem;
+    }
+
+    &:hover {
+      background-color: $primary;
+      box-shadow: $box-shadow-lg;
+      scale: 1.05;
+    }
+  }
+}
+
+.login-wrapper {
+  min-height: 100vh;
+  background-size: cover;
+  background-position: bottom center;
+  padding: toRem(80);
+  @include flex-align-center();
+  @include media-breakpoint-down(lg) {
+    padding: toRem(80) toRem(20);
+  }
+
+  .login-form {
+    padding: toRem(40) toRem(25);
+    border-radius: toRem(30);
+    background-color: rgba(0, 0, 0, 0.4);
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    width: calc(toRem(760) + 1.5vw);
+
+    @include media-breakpoint-between(sm, lg) {
+      padding: toRem(40);
+    }
+
+    @include media-breakpoint-up(lg) {
+      width: toRem(760);
+      padding: toRem(50);
+    }
+
+    .login-logo {
+      img {
+        height: toRem(36);
+
+        @include media-breakpoint-down(md) {
+          height: calc(toRem(24) + 1vw);
+        }
+
+        @include media-breakpoint-down(sm) {
+          height: calc(toRem(16) + 1vw);
+        }
+      }
+    }
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      @include size(100%, 100%);
+      pointer-events: none;
+      z-index: -1;
+      backdrop-filter: blur(10px);
+      background-color: rgba(11, 1, 68, 0.1);
+    }
+
+    p {
+      letter-spacing: 0.5px;
+      font-size: $h5-font-size;
+
+      @include media-breakpoint-down(md) {
+        font-size: calc($body2 + 1vw);
+      }
+    }
+
+    .btn {
+      // height: toRem(55);
+      // width: toRem(320);
+      @include size(toRem(320), toRem(55));
+      display: block;
+
+      @include media-breakpoint-down(sm) {
+        width: calc(toRem(200) + 1vw);
+      }
+    }
+
+    h1 {
+      @include media-breakpoint-down(md) {
+        font-size: calc(1.375rem + 1.5vw);
+      }
+    }
+  }
+}

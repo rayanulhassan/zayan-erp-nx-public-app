@@ -1,0 +1,231 @@
+// Define the mixin for tbody with radius
+@import 'bootstrap/scss/tables';
+$radius_table: 0.75rem;
+$table-theme: 'theme';
+$table-modal: 'modal';
+.import-preview {
+  width: toRem(1360);
+  max-width: 100%;
+  tr {
+    td {
+      input:not([type='checkbox']) {
+        height: toRem(35) !important;
+      }
+      textarea {
+        font-size: 1rem;
+      }
+
+      .ng-select {
+        .ng-select-container {
+          font-size: 1rem;
+          height: toRem(35) !important;
+          min-height: auto;
+
+          .ng-arrow-wrapper {
+            width: 1rem;
+            height: 1rem;
+          }
+        }
+      }
+    }
+  }
+}
+.import-preview {
+  width: toRem(1360);
+  max-width: 100%;
+  tr {
+    td {
+      input:not([type='checkbox']) {
+        height: toRem(35) !important;
+      }
+      textarea {
+        font-size: 1rem;
+      }
+
+      .ng-select {
+        .ng-select-container {
+          font-size: 1rem;
+          height: toRem(35) !important;
+          min-height: auto;
+
+          .ng-arrow-wrapper {
+            width: 1rem;
+            height: 1rem;
+          }
+        }
+      }
+    }
+  }
+}
+.import-preview {
+  width: toRem(1360);
+  max-width: 100%;
+  tr {
+    td {
+      input:not([type='checkbox']) {
+        height: toRem(35) !important;
+      }
+      textarea {
+        font-size: 1rem;
+      }
+
+      .ng-select {
+        .ng-select-container {
+          font-size: 1rem;
+          height: toRem(35) !important;
+          min-height: auto;
+
+          .ng-arrow-wrapper {
+            width: 1rem;
+            height: 1rem;
+          }
+        }
+      }
+    }
+  }
+}
+
+.table-outer {
+  overflow: hidden;
+
+  &.table-theme {
+    border-radius: $radius_table;
+    @include table-theme-structure(
+      $type: 'theme',
+      $sorterOpacity: 1,
+      $radius: $radius_table,
+      $headerbackground: $tableLightHeader,
+      $headerHeight: $table-head-height,
+      $sticky: true,
+      $striped: true,
+      $headerColor: black
+    );
+    .table-collapse-inner {
+      background-color: #f3f3f4 !important;
+      box-shadow:
+        inset #e7e7e7 0 2px 0 0,
+        inset #e7e7e7 0 -2px 20px 5px !important;
+      padding: 1rem 2rem !important;
+    }
+  }
+  &.table-collapse {
+    border-radius: $radius_table;
+    @include table-theme-structure(
+      $type: 'collapse',
+      $sorterOpacity: 1,
+      $radius: $radius_table,
+      $headerbackground: $tableLightHeader,
+      $headerHeight: 1rem,
+      $rowHeight: 1rem,
+      $sticky: true,
+      $striped: false,
+      $headerColor: black
+    );
+  }
+  &.table-modal {
+    border-radius: 0;
+    @include table-theme-structure(
+      $type: 'modal',
+      $sorterOpacity: 0.7,
+      $radius: 0,
+      $headerbackground: $tableLightHeader,
+      $headerHeight: 1.5rem,
+      $sticky: true,
+      $striped: false,
+      $headerColor: black
+    );
+  }
+}
+
+.table-sticky {
+  table {
+    thead {
+      position: sticky;
+      top: 0;
+    }
+  }
+}
+
+::ng-deep {
+  .p-datatable-scrollable {
+    td,
+    th {
+      &.p-datatable-frozen-column {
+        z-index: 1;
+        position: sticky;
+      }
+    }
+  }
+
+  .p-datatable-scrollable-table {
+    .p-datatable-thead {
+      top: 0 !important;
+      z-index: 2 !important;
+    }
+  }
+
+  .document-viewer {
+    .p-datatable-thead {
+      z-index: 2 !important;
+    }
+  }
+}
+p-table {
+  &.table-borderless {
+    .p-datatable-thead {
+      tr {
+        th {
+          background-color: transparent !important;
+          border: 0;
+        }
+      }
+    }
+    .p-datatable-tbody > {
+      tr {
+        background-color: transparent;
+        td {
+          border: none;
+          padding: 0 0 0 0;
+        }
+        &:hover {
+          background-color: transparent;
+        }
+      }
+    }
+  }
+}
+.with-pagination {
+  .p-datatable-scrollable {
+    display: flex;
+    flex-direction: column;
+  }
+}
+.p-datatable-header {
+  background-color: transparent !important;
+  justify-content: end;
+  display: flex;
+  padding: 0 !important;
+  input {
+    border-radius: 2rem;
+    height: 3rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #eaeaea;
+    width: toRem(400);
+    padding-left: 3rem;
+
+    &:focus-visible {
+      outline: none;
+    }
+  }
+}
+.p-paginator {
+  background-color: transparent !important;
+  justify-content: end !important;
+
+  .p-paginator-page {
+    &.p-paginator-page-selected {
+      background: $primary;
+      color: #ffffff;
+    }
+  }
+}

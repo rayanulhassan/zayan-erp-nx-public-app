@@ -1,0 +1,14 @@
+@function toRem($value) {
+  @return calc($value / 16) + rem;
+}
+
+@function contrastText($color) {
+  $result: invert($color);
+  $lightness: lightness($result);
+
+  @if ($lightness < 50) {
+    $result: black;
+  }
+
+  @return $result;
+}

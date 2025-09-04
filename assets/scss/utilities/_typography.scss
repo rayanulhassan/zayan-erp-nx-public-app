@@ -1,0 +1,71 @@
+// fusv-disable
+// scss-docs-start gray-colors-map
+$grays: (
+  'flat-white': $white,
+  '100': $white,
+  'pearl-white': $gray-200-pearl,
+  '200': $gray-200-pearl,
+  'light': $gray-300-lightgray,
+  '300': $gray-300-lightgray,
+  'dark': $gray-400-darkgray,
+  '400': $gray-400-darkgray,
+  'dark-2': $gray-500-darkgray2,
+  '500': $gray-500-darkgray2,
+  '600': $gray-600-darkgray3,
+  '700': $gray-700,
+  '800': $gray-800,
+  '900': $gray-900,
+  'dark-3': $gray-900
+);
+// scss-docs-end gray-colors-map
+
+// Define the brown colors map
+$browns: (
+  'beige': #f6b989,
+  'brown': #ba8c68,
+  'brown-2': #b78a66,
+  'dark-brown': #8e6748
+);
+// fusv-enable
+
+// Create utility classes for gray-colors maps
+@each $key, $value in $grays {
+  .bg-gray-#{$key} {
+    background-color: #{$value} !important;
+  }
+  .text-gray-#{$key} {
+    color: #{$value} !important;
+  }
+}
+// Create utility classes for brown-colors maps
+@each $key, $value in $browns {
+  .bg-brown-#{$key} {
+    background-color: #{$value} !important;
+  }
+  .text-brown-#{$key} {
+    color: #{$value} !important;
+  }
+}
+
+$brown-100: map-get($browns, 'beige');
+$brown-200: map-get($browns, 'brown');
+$brown-300: map-get($browns, 'brown-2');
+$brown-400: map-get($browns, 'dark-brown');
+
+// Define SCSS variables
+$gray-100: map-get($grays, '100');
+$gray-200: map-get($grays, '200');
+$gray-300: map-get($grays, '300');
+$gray-400: map-get($grays, '400');
+$gray-500: map-get($grays, '500');
+$gray-600: map-get($grays, '600');
+$gray-700: map-get($grays, '700');
+$gray-800: map-get($grays, '800');
+$gray-900: map-get($grays, '900');
+
+$gray-flat-white: map-get($grays, 'flat-white');
+$gray-pearl-white: map-get($grays, 'pearl-white');
+$gray-light-gray: map-get($grays, 'light-gray');
+$gray-dark-gray: map-get($grays, 'dark-gray');
+$gray-dark-gray-2: map-get($grays, 'dark-gray-2');
+$gray-dark-gray-3: map-get($grays, 'dark-gray-3');

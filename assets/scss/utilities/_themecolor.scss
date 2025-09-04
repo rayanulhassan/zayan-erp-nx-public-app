@@ -1,0 +1,32 @@
+// scss-docs-start theme-color-variables
+$primary: $theme-primary;
+$secondary: $theme-secondary;
+$success: $green;
+$info: $theme-info;
+$warning: $yellow;
+$danger: $error-red;
+$light: $gray-100;
+$dark: $gray-900;
+// scss-docs-end theme-color-variables
+
+$theme-colors: (
+  'primary': $primary,
+  'secondary': $secondary,
+  'success': $success,
+  'info': $info,
+  'warning': $warning,
+  'danger': $danger,
+  'light': $light,
+  'dark': $dark
+);
+
+$theme-medium-colors: (
+  'primary': $primary,
+  'secondary': $secondary,
+  'success': $success,
+  'info': $info-medium,
+  'warning': $warning-medium,
+  'danger': $danger,
+  'light': $light,
+  'dark': $dark
+);

@@ -1,0 +1,74 @@
+// .fs-16{
+//     font-size: $h6-font-size;
+// }
+// .fs-14{
+//     font-size: $body2;
+// }
+// .fs-12{
+//     font-size: $body3;
+// }
+
+$utilities: () !default;
+$utilities: map-merge(
+  (
+    'font-weight': (
+      property: font-weight,
+      class: fw,
+      values: (
+        200: $font-weight-lighter,
+        300: $font-weight-light,
+        400: $font-weight-normal,
+        500: $font-weight-medium,
+        600: $font-weight-semibold,
+        700: $font-weight-bold,
+        800: $font-weight-bolder
+      )
+    ),
+    'font-family': (
+      property: font-family,
+      class: font,
+      values: (
+        base: $font-family-base
+      )
+    ),
+    'textcolor': (
+      property: color,
+      class: text,
+      values: (
+        grayborder: $stroke-var1
+      )
+    ),
+    'fontsize': (
+      rfs: true,
+      property: font-size,
+      class: fs,
+      values: (
+        72: $font-size-base * 4.5,
+        // main font size
+        56: $font-size-base * 3.5,
+        // main font size
+        48: $font-size-base * 3,
+        // main font size
+        32: $h1-font-size,
+        //h1-font-size
+        28: $h2-font-size,
+        //h2 font size
+        24: $font-size-base * 1.5,
+        // 24px
+        20: $h3-font-size,
+        // h3 font size
+        18: $font-size-base * 1.125,
+        //18px
+        16: $h6-font-size,
+        //h6-font-size
+        14: $body2,
+        //body2
+        12: $body3,
+        //body3
+        10: $font-size-base * 0.625,
+        8: $font-size-base * 0.5
+      )
+    )
+  ),
+  $utilities // scss-docs-start utils-vertical-align
+);

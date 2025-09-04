@@ -1,0 +1,36 @@
+@use '../fmv' as *;
+@import 'bootstrap/scss/functions';
+@import 'bootstrap/scss/mixins';
+@import 'bootstrap/scss/variables';
+
+.dashboard-content {
+  padding-top: 1rem;
+  &-inner {
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+}
+
+.dashboard-layout {
+  background: $dashboard-bg;
+  .content-area {
+    // height: 100vh;
+    margin-left: $sidebarWidth + 1rem;
+    padding: 1.25rem 1.5rem;
+    //  transition: 0.3s ease-in-out margin-left;
+    overflow: hidden;
+    @include media-breakpoint-down(xl) {
+      padding: 1rem;
+      padding-top: $headerHeightResponsive;
+      height: calc(var(--vh, 1vh) * 100);
+      margin-left: 0;
+      //  transition: 0.3s ease-in-out margin-left;
+    }
+  }
+}
+::ng-deep {
+  .wrapper-inner {
+    height: 100%;
+  }
+}

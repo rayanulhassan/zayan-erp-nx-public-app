@@ -1,0 +1,70 @@
+.gallery-box {
+  border-radius: 1rem;
+  padding: 1rem;
+  .img-item {
+    height: toRem(70);
+    width: toRem(70);
+    overflow: hidden;
+    img {
+      object-fit: cover;
+      width: 100%;
+      height: 100%;
+      border-radius: 1rem;
+      overflow: hidden;
+    }
+  }
+}
+
+.img-thumb {
+  transition: 0.3s ease;
+  &:hover {
+    scale: 1.1;
+  }
+}
+
+::ng-deep p-galleria {
+  .p-galleria {
+    border: none !important;
+
+    p-galleriaitem {
+      .p-galleria-item {
+        height: 40rem;
+        img {
+          height: 100%;
+          width: 100%;
+          object-fit: contain;
+        }
+      }
+    }
+
+    .p-galleria-content {
+      .p-galleria-items-container {
+        p-galleria-items {
+          .p-galleria-item {
+            .p-galleria-item {
+              height: 10rem;
+            }
+          }
+        }
+      }
+    }
+  }
+  .p-galleria-thumbnails-viewport {
+    padding-block: 1rem;
+    .p-galleria-thumbnail-item {
+      overflow: inherit;
+    }
+  }
+}
+
+::ng-deep .p-galleria-thumbnail-item-current {
+  padding: 2px;
+  border-radius: 4px;
+  box-shadow:
+    inset 0 1px 1px rgba(0, 0, 0, 0.075),
+    0 0 0 3px rgba(0, 0, 0, 0.281);
+}
+
+::ng-deep .p-galleria-thumbnails-viewport {
+  padding: 4px;
+}

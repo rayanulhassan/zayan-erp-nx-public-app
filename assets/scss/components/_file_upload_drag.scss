@@ -1,0 +1,100 @@
+// .fileUploader{
+//      position: absolute;
+//      top: 0;
+//      left: 0;
+//      height: calc(100% - 1rem);
+//      width: calc(100% - 1rem);
+//      margin:0.5rem;
+//      z-index: 10;
+//      .ngx-file-drop__drop-zone{
+//         height: 100% !important;
+//         &--over{
+//             background-color: rgba(0,0,0,30%) !important;
+//         }
+//         .ngx-file-drop__content{
+//             height: 250px !important;
+//             pointer-events: none !important;
+//         }
+//      }
+// }
+.ngx-file-drop__drop-zone {
+  border: 2px dashed $stroke-var1 !important;
+  border-radius: toRem(16) !important;
+  height: auto !important;
+
+  .ngx-file-drop__content {
+    height: auto !important;
+    justify-content: start;
+    align-items: baseline;
+    // padding: toRem(16);
+  }
+}
+
+.dragfiles {
+  padding: toRem(24) toRem(16);
+  @include media-breakpoint-down(sm) {
+    padding: toRem(16);
+  }
+  svg {
+    height: clamp(40px, 2.6vw, 58px);
+  }
+  svg,
+  span {
+    transform: scale(1);
+    transition: 0.3s ease-in-out all;
+  }
+
+  &:hover {
+    svg,
+    span {
+      transform: scale(1.05);
+      transition: 0.3s ease-in-out all;
+    }
+  }
+}
+
+.uploaded_files {
+  .row {
+    max-height: 180px;
+    overflow-y: auto;
+  }
+
+  $file-progress: var(--file-progress);
+
+  .upload_percent {
+    height: 0.25rem;
+    border-radius: toRem(6);
+    width: var(--uploading-percentage);
+    background-color: $file-progress;
+    transition: 0.3s ease-in-out width;
+  }
+
+  .upload_file {
+    position: relative;
+
+    &.upload_success {
+      .upload-icon {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: toRem(24);
+        height: toRem(24);
+
+        background: url('data:image/svg+xml,<svg width="10" height="10" viewBox="0 0 12 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10.7637 1.5155L3.88867 8.3905L0.763672 5.2655" fill="%23E12A02"/></svg>')
+          no-repeat !important;
+      }
+    }
+
+    // &::before{
+    //     content: "";
+    //     position: absolute;
+    //     width: var(--uploading-percentage);
+    //     border-radius: $border-radius-xl;
+    //     height: 100%;
+    //     top: 0;
+    //     left: 0;
+    //     background-color:$file-progress;
+    //     opacity: 0.12;
+    // }
+  }
+}

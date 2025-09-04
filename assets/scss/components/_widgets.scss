@@ -1,0 +1,156 @@
+@import 'bootstrap/scss/card';
+//folders
+.recent-folders {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(toRem(300), 1fr));
+  grid-gap: 16px 16px;
+  width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  grid-auto-flow: column;
+  scroll-snap-type: x mandatory;
+  .recent-item {
+    scroll-snap-align: start;
+  }
+  .rc-item {
+    height: 100%;
+  }
+}
+
+.card-users {
+  display: flex;
+  align-items: center;
+  min-height: 2rem;
+  white-space: nowrap;
+  // flex-wrap: wrap;
+
+  ul {
+    display: flex;
+    margin-bottom: 0;
+
+    li {
+      $size: 28;
+      $number-of-items: 10;
+      position: relative;
+      border-radius: toRem(50);
+      border: 2.5px solid white;
+      background-color: $primary;
+      transform: scale(1);
+      transition: 0.3s ease-in-out transform;
+      cursor: pointer;
+      .bi-check-all {
+        border-radius: 50%;
+        background-color: white;
+        color: $primary;
+        border: 1px solid $primary;
+        font-size: 0.75rem;
+        @include size(1rem, 1rem);
+        @include translateCenter($top: 0.125rem, $left: calc(100% - 0.25rem));
+        @include flex-align-center();
+      }
+      .group-icon {
+        border-radius: 50%;
+        background-color: white;
+        color: $primary;
+        border: 1px solid $primary;
+        font-size: 0.625rem;
+        line-height: 0.5rem;
+        right: 0;
+        @include size(1rem, 1rem);
+        @include translateCenter($top: 100%, $left: calc(100% - 0.25rem));
+        @include flex-align-center();
+      }
+
+      span {
+        @include userPic($size);
+      }
+      &:hover {
+        transform: scale(1.2);
+        background-color: $brown-300;
+        transition: 0.3s ease-in-out transform;
+      }
+
+      &:not(:first-child) {
+        margin-left: -#{toRem(8)};
+      }
+
+      @for $i from 1 through $number-of-items {
+        &:nth-child(#{calc($number-of-items - $i)}) {
+          z-index: $i;
+        }
+      }
+
+      img,
+      svg {
+        @include size(100%, 100%, cover);
+      }
+    }
+  }
+}
+
+.card {
+  &.card-folder {
+    --bs-card-border-radius: 30px;
+    border: none;
+
+    .card-body {
+      h3 {
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        overflow: hidden;
+        width: calc(100% - 1rem);
+      }
+      .folder-icon {
+        svg {
+          @include size(auto, clamp(36px, 2.6vw, 50px));
+        }
+      }
+    }
+  }
+}
+
+$userSizes: 20, 24, 28, 30, 38;
+
+@each $usersize in $userSizes {
+  .user-#{$usersize} {
+    @include userPic($usersize);
+  }
+}
+
+.treeview {
+  ul {
+    padding-left: 1.5rem;
+  }
+
+  li {
+    position: relative;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    &::before {
+      content: '';
+      position: absolute;
+      margin-left: -1.25rem;
+      top: 0;
+      height: 100%;
+      border: 0.125rem solid rgba($gray-300-lightgray, 0.4);
+    }
+    h6 {
+      position: relative;
+      padding: 0.5rem 0;
+      display: block;
+      color: $text-muted;
+      &::after {
+        content: '';
+        position: absolute;
+        margin-left: -1.25rem;
+        top: 50%;
+        transform: translateY(-50%);
+        left: 0;
+        height: 2px;
+        width: 1rem;
+        border: 1px solid rgba($gray-300-lightgray, 0.4);
+      }
+    }
+  }
+}

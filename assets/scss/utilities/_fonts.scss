@@ -1,0 +1,73 @@
+$font-path: '../../fonts/';
+
+@font-face {
+  font-family: 'ClashGrotesk';
+  src: url('#{$font-path}ClashGrotesk-Extralight.eot');
+  src:
+    url('#{$font-path}ClashGrotesk-Extralight.eot?#iefix') format('embedded-opentype'),
+    url('#{$font-path}ClashGrotesk-Extralight.woff2') format('woff2'),
+    url('#{$font-path}ClashGrotesk-Extralight.woff') format('woff');
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'ClashGrotesk';
+  src: url('#{$font-path}ClashGrotesk-Medium.eot');
+  src:
+    url('#{$font-path}ClashGrotesk-Medium.eot?#iefix') format('embedded-opentype'),
+    url('#{$font-path}ClashGrotesk-Medium.woff2') format('woff2'),
+    url('#{$font-path}ClashGrotesk-Medium.woff') format('woff');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'ClashGrotesk';
+  src: url('#{$font-path}ClashGrotesk-Regular.eot');
+  src:
+    url('#{$font-path}ClashGrotesk-Regular.eot?#iefix') format('embedded-opentype'),
+    url('#{$font-path}ClashGrotesk-Regular.woff2') format('woff2'),
+    url('#{$font-path}ClashGrotesk-Regular.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'ClashGrotesk';
+  src: url('#{$font-path}ClashGrotesk-Semibold.eot');
+  src:
+    url('#{$font-path}ClashGrotesk-Semibold.eot?#iefix') format('embedded-opentype'),
+    url('#{$font-path}ClashGrotesk-Semibold.woff2') format('woff2'),
+    url('#{$font-path}ClashGrotesk-Semibold.woff') format('woff');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'ClashGrotesk';
+  src: url('#{$font-path}ClashGrotesk-Bold.eot');
+  src:
+    url('#{$font-path}ClashGrotesk-Bold.eot?#iefix') format('embedded-opentype'),
+    url('#{$font-path}ClashGrotesk-Bold.woff2') format('woff2'),
+    url('#{$font-path}ClashGrotesk-Bold.woff') format('woff');
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'ClashGrotesk';
+  src: url('#{$font-path}ClashGrotesk-Light.eot');
+  src:
+    url('#{$font-path}ClashGrotesk-Light.eot?#iefix') format('embedded-opentype'),
+    url('#{$font-path}ClashGrotesk-Light.woff2') format('woff2'),
+    url('#{$font-path}ClashGrotesk-Light.woff') format('woff');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}

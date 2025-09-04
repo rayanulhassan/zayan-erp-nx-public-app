@@ -1,0 +1,143 @@
+.ng-select-wrapper {
+  display: grid;
+  grid-template-rows: auto auto;
+  align-items: start;
+}
+.ng-select {
+  $smHeight: toRem(35);
+  @include ngSelectSizes(
+    $size: 'sm',
+    $container-radius: toRem(8) toRem(8) 0 0,
+    $dropdown-panel: 0 0 toRem(8) toRem(8),
+    $ng-options-padding: 0.75rem 1rem,
+    $ng-value-line-height: 1,
+    $ng-select-container-font-size: $body2,
+    $ng-select-container-font-weight: 500,
+    $ng-select-container-height: $smHeight,
+    $ng-select-container-min-height: $smHeight,
+    $ng-arrow-wrapper-width: toRem(16),
+    $ng-arrow-wrapper-height: toRem(16),
+    $ng-arrow-wrapper-min-height: toRem(12),
+    $labelFontSize: toRem(12)
+  );
+
+  $mediumHeight: toRem(42);
+  @include ngSelectSizes(
+    $size: 'md',
+    $container-radius: toRem(8) toRem(8) 0 0,
+    $dropdown-panel: 0 0 toRem(8) toRem(8),
+    $ng-options-padding: 0.75rem 1rem,
+    $ng-value-line-height: 1,
+    $ng-select-container-font-size: 1rem,
+    $ng-select-container-font-weight: 500,
+    $ng-select-container-height: $mediumHeight,
+    $ng-select-container-min-height: $mediumHeight,
+    $ng-arrow-wrapper-width: toRem(16),
+    $ng-arrow-wrapper-height: toRem(16),
+    $ng-arrow-wrapper-min-height: toRem(12),
+    $labelFontSize: toRem(14)
+  );
+  .ng-dropdown-panel {
+    border-radius: toRem(15);
+    overflow: hidden;
+
+    .ng-dropdown-panel-items {
+      .ng-option {
+        padding: 1.125rem 1rem;
+        white-space: inherit;
+        overflow: inherit;
+        text-overflow: inherit;
+      }
+    }
+  }
+
+  &.ng-invalid {
+    &.ng-touched {
+      .ng-select-container {
+        border-color: #dc3545;
+      }
+    }
+  }
+
+  &.ng-select-focused {
+    &:not(.ng-select-opened) {
+      > .ng-select-container {
+        box-shadow: none !important;
+      }
+    }
+    &.ng-select-opened {
+      > .ng-select-container {
+        border-color: $brown-300 !important;
+        box-shadow: none !important;
+      }
+    }
+  }
+
+  .ng-select-container {
+    border-radius: 0.5rem;
+    border: 1px solid $input-border-color;
+
+    .ng-value-container {
+      padding-left: toRem(12);
+      width: toRem(200);
+
+      .ng-placeholder {
+        font-weight: 400;
+      }
+    }
+  }
+
+  &.ng-select-opened {
+    > .ng-select-container .ng-arrow {
+      top: 0;
+      transition: 0.1s ease-in-out transform;
+      transform: rotate(180deg);
+    }
+  }
+
+  .ng-arrow-wrapper {
+    width: toRem(16);
+    height: toRem(16);
+    padding-right: 0;
+    margin-right: toRem(16);
+
+    .ng-arrow {
+      background-image: url('../../images/icons/chevron_down.svg');
+      background-size: contain;
+      width: 100% !important;
+      height: 100% !important;
+      border: 0;
+      transition: 0.1s ease-in-out transform;
+    }
+  }
+
+  &.ng-select-single {
+    .ng-select-container {
+      height: toRem(60);
+      padding-left: 0;
+      font-size: toRem(16);
+
+      .ng-input {
+        top: auto !important;
+      }
+    }
+  }
+  &.ng-select-multiple {
+    .ng-select-container {
+      height: 2.625rem !important;
+      min-height: 2.625rem;
+      .ng-value-container {
+        .ng-value {
+          border-radius: 0.25rem;
+        }
+        .ng-placeholder {
+          top: auto !important;
+        }
+      }
+    }
+  }
+}
+
+.ngb-tooltip-window {
+  z-index: 1;
+}

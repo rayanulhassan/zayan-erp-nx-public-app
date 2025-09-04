@@ -1,0 +1,97 @@
+// .table{
+// }
+.dropdown-toggle {
+  cursor: pointer;
+
+  .dropdown-noicon {
+    &::after {
+      display: none;
+    }
+  }
+
+  &::after {
+    display: none;
+  }
+}
+
+.table-dropdown {
+  .dropdown-toggle {
+    cursor: pointer;
+
+    &::after {
+      display: none;
+    }
+  }
+}
+
+.dropdown-menu {
+  border-radius: toRem(15);
+  box-shadow: $generic_shadow;
+  overflow: hidden;
+
+  .dropdown-item {
+    cursor: pointer;
+    font-weight: 500;
+    // border-bottom: 1px solid $table-body-border;
+    border-bottom: 1px solid #efefef;
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    line-height: 1;
+
+    &.active {
+      border-radius: toRem(10);
+      svg {
+        path {
+          stroke: white !important;
+        }
+      }
+    }
+
+    svg {
+      width: toRem(24);
+
+      path {
+        stroke: var(--bs-dropdown-link-color);
+      }
+    }
+
+    &:last-child {
+      border: none;
+    }
+  }
+}
+.dropdown {
+  &.dropdown-menu-tree {
+    .dropdown-menu {
+      overflow: visible;
+
+      .dropdown-item {
+        position: relative;
+
+        &:active {
+          svg {
+            path {
+              color: white;
+            }
+          }
+        }
+        &:hover {
+          .sub-menu {
+            display: block;
+            left: 100%;
+            top: 0;
+            z-index: 999;
+            overflow: hidden;
+            padding: 0;
+          }
+        }
+      }
+    }
+    .show {
+      .badge {
+        display: none;
+      }
+    }
+  }
+}

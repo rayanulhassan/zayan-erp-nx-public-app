@@ -1,0 +1,198 @@
+@use 'functions' as *;
+
+$btn-border-radius: toRem(50);
+// use for login
+$btn-border-radius: toRem(50);
+// use for tables
+$btn-border-radius-sm: toRem(34);
+// use for dashboard
+$btn-border-radius-lg: toRem(57);
+
+// for normal inputs
+$input-border-radius: toRem(50);
+// for OTP
+$input-border-radius-sm: toRem(15);
+// not in use
+$input-border-radius-lg: toRem(57);
+$tableLightHeader: #e5e5e5;
+
+$generic_shadow: rgba(0, 0, 0, 0.1) 0 4px 17.7px;
+// custom variables
+$brown-100: #f6b989;
+$brown-200: #ba8c68; //theme primary color
+$brown-300: #b78a66;
+$brown-400: #8e6748;
+// gray-color-variables
+$gray-200-pearl: #f3f3f4;
+$gray-300-lightgray: #9a9a9a;
+$gray-400-darkgray: #5c5d5f;
+$gray-500-darkgray2: #484848;
+$gray-600-darkgray3: #1e1e1e;
+$gray-700: #495057;
+$gray-800: #343a40;
+$gray-900: #1e1e1e;
+
+// theme-colors
+$theme-primary: $brown-200;
+$theme-secondary: $gray-900;
+$green: #017507;
+
+// scss-docs-start theme-color-variables
+$primary: $theme-primary;
+$secondary: $theme-secondary;
+$success: $green;
+
+$theme-info: #3f6d8b;
+$dashboard-bg: #f7f7f5;
+$striped-bg: $dashboard-bg;
+// table custom
+$table-head: #878787;
+$table-body-border: #dadada;
+$table-head-height: toRem(50);
+$table-body-height: toRem(55);
+// neutrals
+$stroke-var1: #dadada;
+$background-card-dark: #dcdcdc;
+$image-placeholder: #e4e4e4;
+$background-card-light: #f5f5f5;
+// secondary
+$error-red: #b72222;
+$error-red-dark: #e94545;
+$main-yellow: #ffb800;
+$medium-yellow: #fff0c8;
+$light-yellow: #fff9ea;
+$dark-blue: #3f6d8b;
+$main-blue: #6899ba;
+$light-blue: #ebf6fd;
+
+$black: #000;
+$gray-32: #323232;
+$green: #017507;
+$sidebarWidth: 24.5625rem;
+
+// bootstrap_variables
+$text-muted: #7d7d7d;
+$body-color: $theme-secondary;
+$font-family-base: 'ClashGrotesk';
+$btn-font-weight: 500;
+$form-invalid-border-color: $error-red;
+$form-valid-border-color: $green;
+// spacers
+$spacer: 1rem !default;
+$spacers: (
+  0: 0,
+  1: $spacer * 0.25,
+  2: $spacer * 0.5,
+  3: $spacer,
+  4: $spacer * 1.5,
+  5: $spacer * 3
+);
+
+// typography
+$font-size-base: 1rem;
+
+$h1-font-size: $font-size-base * 2.5; // 40px main
+$h2-font-size: $font-size-base * 2; // 32px   h1 in theme
+$h3-font-size: $font-size-base * 1.75; // 28px h2 in theme
+$h4-font-size: $font-size-base * 1.5; // 24px
+$h5-font-size: $font-size-base * 1.25; // 20px h3 in theme
+$h6-font-size: $font-size-base; // 16px  h6 in theme
+$dropdown-padding-x: 0;
+$dropdown-padding-y: 0.25rem;
+$dropdown-item-padding-y: 0.625rem;
+$dropdown-link-color: $gray-400-darkgray;
+$dropdown-border-color: transparent;
+// Theme typography
+$main: $h1-font-size; //40px
+$h1-font-size: $h2-font-size; //32px
+$h2-font-size: $h3-font-size; //28px
+$h3-font-size: $h5-font-size; //20px
+$h4-font-size: $font-size-base; //20px
+$h6-font-size: $font-size-base; //16px
+$body2: 0.875rem; //14px
+$body3: 0.75rem; //12px
+// accordion style for sidebar
+
+$input-border-radius: 0.5rem;
+$input-border-radius-sm: 0.5rem;
+$input-border-radius-lg: 0.5rem;
+
+$input-focus-box-shadow: none;
+$input-focus-border-color: $theme-primary;
+$input-border-color: #eaeaea;
+$modal-header-border-color: transparent;
+$input-padding-y: 0.875rem;
+$input-padding-x: 0.75rem;
+$input-font-size: $h6-font-size;
+$border-color: $stroke-var1;
+$enable-validation-icons: true;
+$form-check-input-checked-bg-color: $primary;
+$form-check-input-focus-box-shadow: none;
+$form-check-input-focus-border: $primary;
+$form-check-input-checked-border-color: $primary;
+$form-check-input-width: 1.125em;
+$form-check-input-border: 2px solid $gray-900;
+$component-active-bg: $primary;
+$dropdown-link-active-bg: $component-active-bg;
+
+$pagination-size: 40;
+$pagination-active-size: $pagination-size + 4;
+$pagination-active-bg: $theme-primary;
+$pagination-border-radius: toRem(10);
+$form-switch-focus-color: $input-focus-border-color;
+
+$info-medium: #d0e6f4;
+$warning-medium: $medium-yellow;
+
+// alerts
+$info-text-emphasis: #{$theme-info};
+$info-bg-subtle: $light-blue;
+$info-border-subtle: transparent;
+
+$primary-text-emphasis: white;
+$primary-bg-subtle: $theme-primary;
+$primary-border-subtle: transparent;
+
+$warning-text-emphasis: $secondary;
+$warning-bg-subtle: #fff9ea;
+$warning-border-subtle: transparent;
+
+$success-text-emphasis: #3f8b47;
+$success-bg-subtle: #d0f4da;
+$success-border-subtle: transparent;
+
+$light-text-emphasis: $gray-900;
+$light-bg-subtle: #d5d5d5;
+$light-border-subtle: transparent;
+
+$modal_footer_buttons_height: toRem(55);
+$header-height: toRem(60);
+
+// $modal-sm:toRem(300);
+// $modal-md:toRem(500);
+// $modal-lg:toRem(700);
+// $modal-xl:toRem(1140) !important;
+// $modal-xxl:toRem(1400) !important; // Added XXL size
+
+$form-select-indicator-color: $gray-800;
+$form-select-indicator: url("data:image/svg+xml,<svg class='svg-16' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='none' stroke='#{$form-select-indicator-color}' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/></svg>");
+$headerHeightResponsive: 4.5rem;
+
+//z-index values
+$topbarSearchResponsivezindex: 11;
+$sidebarResponsivezindex: 1051;
+$grid-gutter-width: 1rem;
+
+:root {
+  --p-inputtext-border-radius: 0.5rem !important;
+  --p-accordion-content-background: $gray-200 !important;
+  --p-accordion-content-padding: 1rem !important;
+  --p-accordion-content-border-color: #dddddd !important;
+  --p-accordion-content-border-width: 1px !important;
+  --p-accordion-content-background: white !important;
+  --p-chip-padding-x: 0.75rem !important;
+  --p-chip-padding-y: 0.25rem !important;
+  --p-chip-gap: 0.25rem !important;
+  --p-dialog-border-radius: 1.875rem !important
+;
+}
